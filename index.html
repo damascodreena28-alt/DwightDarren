@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christening Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  background:#eef6ff;
+  font-family:'Playfair Display', serif;
+  overflow:hidden;
+}
+
+/* INVITE */
+.invite-screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* TOP TEXT */
+.top-letter{
+  text-align:center;
+  font-size:18px;
+  color:#3f5f94;
+  margin-bottom:16px;
+  animation:float 4s ease-in-out infinite;
+  transition:transform 1.2s ease;
+}
+.top-letter.move-up{
+  transform:translateY(-120px);
+  animation:none;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+
+/* ENVELOPE */
+.envelope{
+  position:relative;
+  width:340px;
+  height:230px;
+  perspective:1200px;
+}
+
+.envelope-body{
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  background:linear-gradient(180deg,#bfe3ff,#86bff3);
+  box-shadow:0 30px 55px rgba(0,0,0,.35);
+}
+
+.envelope-flap{
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  background:linear-gradient(180deg,#d5eeff,#97c8f6);
+  transform-origin:top;
+  transition:1.4s ease;
+}
+
+.envelope.open .envelope-flap{
+  transform:rotateX(-160deg);
+}
+
+/* LETTER */
+.letter{
+  position:absolute;
+  left:50%;
+  bottom:25px;
+  transform:translateX(-50%) translateY(100%);
+  width:260px;
+  padding:18px;
+  background:#fff;
+  border-radius:12px;
+  text-align:center;
+  opacity:0;
+  transition:1.2s ease;
+}
+
+.envelope.open .letter{
+  transform:translateX(-50%) translateY(-80px);
+  opacity:1;
+}
+
+/* BUTTON */
+.details-btn{
+  margin-top:10px;
+  padding:8px 20px;
+  border:none;
+  border-radius:20px;
+  background:#4a7fb8;
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  cursor:pointer;
+}
+
+/* BABY LOCK */
+.baby-lock{
+  position:absolute;
+  left:50%;
+  top:58%;
+  transform:translate(-50%,-50%);
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:#ffe2c6;
+  box-shadow:0 10px 20px rgba(0,0,0,.35);
+  cursor:pointer;
+  transition:.8s ease;
+}
+
+.baby-lock.break{
+  transform:translate(-50%,-50%) scale(.3);
+  opacity:0;
+}
+
+/* CLEAN HAPPY BABY FACE (ONLY UPDATED PART) */
+.face{
+  position:absolute;
+  inset:7px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #fff7ef, #ffd8b8);
+}
+
+/* Eyes – bigger & friendly */
+.eye{
+  position:absolute;
+  top:40%;
+  width:7px;
+  height:7px;
+  background:#5a3b2e;
+  border-radius:50%;
+  animation:blink 2s infinite;
+}
+.eye.left{left:26%}
+.eye.right{right:26%}
+
+@keyframes blink{
+  0%,92%,100%{transform:scaleY(1)}
+  94%{transform:scaleY(.1)}
+}
+
+/* Happy smile */
+.mouth{
+  position:absolute;
+  bottom:26%;
+  left:50%;
+  width:20px;
+  height:12px;
+  border-bottom:3px solid #b0563a;
+  border-radius:0 0 22px 22px;
+  transform:translateX(-50%);
+}
+
+/* Soft cheeks */
+.face::before,
+.face::after{
+  content:"";
+  position:absolute;
+  top:52%;
+  width:6px;
+  height:6px;
+  background:#ffb3b3;
+  border-radius:50%;
+  opacity:.5;
+}
+.face::before{left:14%}
+.face::after{right:14%}
+
+/* TAP TEXT */
+.tap-text{
+  margin-top:18px;
+  padding:6px 14px;
+  background:rgba(255,255,255,.8);
+  border-radius:20px;
+  font-family:'Poppins',sans-serif;
+  color:#2f4f85;
+}
+
+/* VIDEO */
+.video-screen{
+  position:absolute;
+  inset:0;
+  display:none;
+  background:black;
+}
+
+video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* FINAL MESSAGE */
+.end-message{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-size:18px;
+  padding:40px 28px;
+  color:#fff6dc;
+  opacity:0;
+  transition:1.5s ease;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,.9),
+    0 0 14px rgba(255,215,150,.8);
+}
+
+.end-message::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:90%;
+  background:rgba(0,0,0,.5);
+  border-radius:18px;
+  backdrop-filter:blur(6px);
+  z-index:-1;
+}
+
+.end-message.show{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="invite-screen" id="invite">
+  <div class="top-letter" id="topText">
+    ✉️ This Letter is From Dwight Darrein Unida
+  </div>
+
+  <div class="envelope" id="env">
+    <div class="envelope-body"></div>
+    <div class="envelope-flap"></div>
+
+    <div class="letter">
+      <h3>You’re Invited</h3>
+      <p>To the Christening of<br><strong>Baby Dwight</strong></p>
+      <button class="details-btn" onclick="playVideo()">Tap for more details</button>
+    </div>
+
+    <div class="baby-lock" id="lock" onclick="unlock()">
+      <div class="face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tap-text">Tap the baby to open the letter</div>
+</div>
+
+<div class="video-screen" id="videoScreen">
+  <video id="video" playsinline>
+    <source src="BabyDwight.mp4" type="video/mp4">
+  </video>
+
+  <div class="end-message" id="endMessage">
+    Thank you for your time, My Future Ninong and Ninang.
+  </div>
+</div>
+
+<script>
+function unlock(){
+  lock.classList.add("break");
+  env.classList.add("open");
+  topText.classList.add("move-up");
+}
+
+function playVideo(){
+  invite.style.display="none";
+  videoScreen.style.display="block";
+  video.play();
+}
+
+video.onended=()=>{
+  endMessage.classList.add("show");
+};
+</script>
+
+</body>
+</html>
